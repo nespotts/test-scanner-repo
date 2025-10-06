@@ -61,7 +61,10 @@ Notes:
             readTimeText = document.getElementById("ReadTime");
 
             // Create a BarcodeReaders object to query the list of available readers later.
+            console.log("Creating BarcodeReaders object...");
             readers = new BarcodeReaders(onBarcodeReadersComplete);
+            console.log("BarcodeReaders object created.");
+            console.log(readers);
 
             // Check whether the browser supports detection of the web page visibility.
             if (typeof document.webkitHidden !== "undefined") { // Android 4.4 Chrome
@@ -81,6 +84,7 @@ Notes:
         }
 
         function onBarcodeReadersComplete(result) {
+            console.log("onBarcodeReadersComplete: result=" + result);
             if (result.status === 0) {
                 readers.getAvailableBarcodeReaders(onGetAvailableBarcodeReadersComplete);
             }
